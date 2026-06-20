@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Astrid Planner Pro</title>
+
+<style>
+:root{
+  --bg: #f5f3f0;
+  --card: rgba(255, 255, 255, 0.80);
+  --primary: #b3957a;
+  --primary-dark: #9a7d64;
+  --text: #1f2937;
+  --font: 16px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.08);
+  --radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  margin:0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:var(--font);
+  padding-bottom: 80px;
+  transition: background 0.3s, font-size 0.3s;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color:white;
+  padding: 18px 20px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header .header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header .header-title h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  display: inline;
+}
+header .edit-title-btn {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 40px;
+  padding: 2px 12px;
+  font-size: 0.7rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+header .edit-title-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+header .subtitle {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* LAYOUT */
+.container{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 15px 15px 80px;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  backdrop-filter: blur(10px);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border: 1px solid rgba(255,255,255,0.5);
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+.card h4 {
+  margin: 12px 0 8px;
+  color: #4a3f38;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* INPUTS */
+input, textarea, select {
+  width: 100%;
+  padding: 10px 14px;
+  margin: 4px 0 8px;
+  border-radius: 12px;
+  border: 1.5px solid #e5e7eb;
+  font-family: inherit;
+  font-size: inherit;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(4px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(179, 149, 122, 0.15);
+}
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+select {
+  appearance: auto;
+  cursor: pointer;
+}
+
+/* BUTTONS */
+button {
+  padding: 10px 18px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+}
+button:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+button:active {
+  transform: scale(0.96);
+}
+button.secondary {
+  background: #e5e7eb;
+  color: var(--text);
+}
+button.secondary:hover {
+  background: #d1d5db;
+}
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-group button {
+  flex: 1;
+  min-width: 80px;
+}
+.btn-icon {
+  background: none;
+  padding: 2px 8px;
+  color: #b35a4a;
+  font-size: 0.8rem;
+  min-width: auto;
+}
+.btn-icon:hover {
+  background: rgba(179,90,74,0.1);
+  transform: none;
+}
+.btn-add-item {
+  background: rgba(179,149,122,0.15);
+  color: var(--primary);
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  border: 1px dashed var(--primary);
+}
+.btn-add-item:hover {
+  background: rgba(179,149,122,0.25);
+  transform: none;
+}
+
+/* ITEM */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin: 4px 0;
+  background: rgba(255,255,255,0.4);
+  border-radius: 12px;
+  transition: background 0.2s;
+  border: 1px solid rgba(200,180,165,0.1);
+}
+.item:hover {
+  background: rgba(255,255,255,0.7);
+}
+.item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+  margin: 0;
+}
+.item label {
+  cursor: pointer;
+  flex: 1;
+}
+.item .item-actions {
+  display: flex;
+  gap: 4px;
+}
+.item .item-actions button {
+  background: none;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  color: #9a8a7c;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.item .item-actions button:hover {
+  background: rgba(200,180,165,0.2);
+  color: #b35a4a;
+}
+
+.add-item-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+.add-item-row input {
+  flex: 1;
+  padding: 6px 12px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.add-item-row button {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  margin: 8px 0 12px;
+}
+.progress-track {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  border-radius: 20px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-text {
+  font-size: 0.8rem;
+  color: #6b5d51;
+  display: block;
+  margin-top: 4px;
+}
+
+/* DAYS */
+.day {
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  margin: 8px 0;
+  background: rgba(255,255,255,0.3);
+  border-radius: 0 12px 12px 0;
+}
+.day h4 {
+  margin: 0 0 6px;
+  color: var(--text);
+}
+.day .task-item {
+  padding: 4px 0;
+  font-size: 0.9rem;
+  color: #4a3f38;
+  border-bottom: 1px solid rgba(200,180,165,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.day .task-item:last-child {
+  border-bottom: none;
+}
+.day .task-time {
+  font-weight: 600;
+  color: var(--primary);
+  margin-right: 8px;
+}
+
+/* QUOTE */
+.quote-display {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #4a3f38;
+  padding: 12px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  margin-top: 8px;
+}
+
+/* CALENDÁRIO */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.calendar-nav .month-year {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.calendar-nav button {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.calendar-nav button:hover {
+  background: var(--primary-dark);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.calendar-grid .weekday {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #6b5d51;
+  padding: 6px 0;
+}
+.calendar-grid .day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  position: relative;
+  min-height: 40px;
+  border: 1px solid transparent;
+}
+.calendar-grid .day-cell:hover {
+  background: rgba(179,149,122,0.15);
+  border-color: var(--primary);
+}
+.calendar-grid .day-cell.empty {
+  background: transparent;
+  cursor: default;
+}
+.calendar-grid .day-cell.today {
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+}
+.calendar-grid .day-cell.has-event::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.calendar-grid .day-cell.today.has-event::after {
+  background: white;
+}
+.calendar-grid .day-cell .event-dot {
+  position: absolute;
+  bottom: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.calendar-grid .day-cell.today .event-dot {
+  background: white;
+}
+
+.event-list {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(200,180,165,0.2);
+}
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 8px;
+  margin: 4px 0;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--primary);
+}
+.event-item .event-actions button {
+  background: none;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  color: #b35a4a;
+  border: none;
+  cursor: pointer;
+}
+.event-item .event-actions button:hover {
+  background: rgba(179,90,74,0.1);
+  border-radius: 6px;
+}
+
+/* NAV */
+.nav{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(200,180,165,0.2);
+  padding: 10px 0 14px;
+  z-index: 200;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+}
+.nav button {
+  background: none;
+  color: var(--primary);
+  width: auto;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.nav button:hover {
+  background: rgba(179, 149, 122, 0.1);
+  transform: none;
+}
+
+/* MODAL */
+.event-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  justify-content: center;
+  align-items: center;
+}
+.event-modal.active {
+  display: flex;
+}
+.event-modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.event-modal-content h3 {
+  margin-bottom: 12px;
+}
+.event-modal-content .btn-group {
+  margin-top: 12px;
+}
+
+/* BILLS */
+.bills-area-mini {
+  margin-top: 10px;
+}
+.bill-item-mini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  margin: 4px 0;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--primary);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bill-status-mini {
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+.status-pending-mini { background: #f5e6d6; color: #8a6b55; }
+.status-due-mini { background: #f5d6d6; color: #b35a4a; }
+.status-paid-mini { background: #d6e8d6; color: #3a7a4a; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .container { padding: 10px; }
+  .card { padding: 14px 16px; }
+  .btn-group button { flex: 1 0 45%; }
+  .calendar-grid .day-cell { min-height: 32px; font-size: 0.8rem; }
+  .add-item-row { flex-wrap: wrap; }
+  .add-item-row input { min-width: 100%; }
+}
+
+/* Font sizes */
+.font-small { --font: 14px; }
+.font-medium { --font: 16px; }
+.font-large { --font: 18px; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeIn 0.4s ease; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="header-title">
+      <i class="fas fa-star"></i>
+      <h1 id="mainTitle">Astrid Planner</h1>
+      <button class="edit-title-btn" id="editTitleBtn"><i class="fas fa-pen"></i> Editar</button>
+    </div>
+  </div>
+  <span class="subtitle" id="headerDate"></span>
+</header>
+
+<div class="container" id="appContainer">
+
+<!-- ROTINA INTELIGENTE DO DIA -->
+<div class="card">
+  <h3><i class="fas fa-sun" style="color:var(--primary);"></i> Rotina Inteligente do Dia</h3>
+
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <span class="progress-text" id="progressText">0% concluído</span>
+  </div>
+
+  <div id="routineContainer">
+    <h4><i class="fas fa-cloud-sun"></i> Manhã</h4>
+    <div id="routineMorning"></div>
+    <div class="add-item-row">
+      <input type="text" id="routineMorningInput" placeholder="Nova tarefa da manhã..." />
+      <button class="btn-sm" onclick="addRoutineItem('morning')"><i class="fas fa-plus"></i></button>
+    </div>
+
+    <h4><i class="fas fa-sun"></i> Tarde</h4>
+    <div id="routineAfternoon"></div>
+    <div class="add-item-row">
+      <input type="text" id="routineAfternoonInput" placeholder="Nova tarefa da tarde..." />
+      <button class="btn-sm" onclick="addRoutineItem('afternoon')"><i class="fas fa-plus"></i></button>
+    </div>
+
+    <h4><i class="fas fa-moon"></i> Noite</h4>
+    <div id="routineNight"></div>
+    <div class="add-item-row">
+      <input type="text" id="routineNightInput" placeholder="Nova tarefa da noite..." />
+      <button class="btn-sm" onclick="addRoutineItem('night')"><i class="fas fa-plus"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDÁRIO MENSAL -->
+<div class="card">
+  <h3><i class="fas fa-calendar-alt" style="color:var(--primary);"></i> Calendário Mensal</h3>
+  
+  <div class="calendar-nav">
+    <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+    <span class="month-year" id="monthYearDisplay"></span>
+    <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+    <button class="secondary btn-sm" onclick="goToday()">Hoje</button>
+  </div>
+  
+  <div class="calendar-grid" id="calendarGrid"></div>
+  
+  <div class="event-list" id="eventList">
+    <p style="color:#9a8a7c; font-style:italic; padding:8px 0;">Clique em um dia para adicionar compromissos</p>
+  </div>
+</div>
+
+<!-- FRASE DO DIA -->
+<div class="card">
+  <h3><i class="fas fa-quote-left" style="color:var(--primary);"></i> Frase do dia</h3>
+  <input id="quoteInput" placeholder="Escreva sua motivação do dia..." />
+  <div class="btn-group">
+    <button onclick="saveQuote()"><i class="fas fa-save"></i> Salvar</button>
+    <button class="secondary" onclick="clearQuote()"><i class="fas fa-undo"></i> Limpar</button>
+  </div>
+  <div class="quote-display" id="quoteDisplay">Sua motivação aparece aqui</div>
+</div>
+
+<!-- PERSONALIZAÇÃO -->
+<div class="card">
+  <h3><i class="fas fa-palette" style="color:var(--primary);"></i> Personalização</h3>
+  <label>Cor do app</label>
+  <input type="color" id="colorPicker" onchange="setColor(this.value)" value="#b3957a">
+  
+  <label>Tamanho da fonte</label>
+  <input type="range" id="fontSlider" min="12" max="22" step="1" onchange="setFont(this.value)">
+  <span id="fontLabel">16px</span>
+</div>
+
+<!-- PLANNER SEMANAL -->
+<div class="card">
+  <h3><i class="fas fa-list-check" style="color:var(--primary);"></i> Planner Semanal</h3>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <select id="daySelect" style="flex:2; min-width:120px;">
+      <option value="Segunda">Segunda</option>
+      <option value="Terça">Terça</option>
+      <option value="Quarta">Quarta</option>
+      <option value="Quinta">Quinta</option>
+      <option value="Sexta">Sexta</option>
+      <option value="Sábado">Sábado</option>
+      <option value="Domingo">Domingo</option>
+    </select>
+    <input id="taskTime" type="time" style="flex:1; min-width:100px;" />
+  </div>
+  <input id="taskText" placeholder="Digite sua tarefa..." />
+
+  <div class="btn-group">
+    <button onclick="addTask()"><i class="fas fa-plus"></i> Adicionar</button>
+    <button class="secondary" onclick="clearWeek()"><i class="fas fa-trash"></i> Limpar semana</button>
+  </div>
+
+  <div id="weekView"></div>
+</div>
+
+<!-- HÁBITOS -->
+<div class="card">
+  <h3><i class="fas fa-fire" style="color:var(--primary);"></i> Hábitos (rotina diária)</h3>
+
+  <div id="habitsContainer"></div>
+  
+  <div class="add-item-row">
+    <input type="text" id="habitInput" placeholder="Novo hábito..." />
+    <button class="btn-sm" onclick="addHabit()"><i class="fas fa-plus"></i></button>
+  </div>
+  
+  <div class="btn-group" style="margin-top:10px;">
+    <button class="secondary btn-sm" onclick="resetHabits()"><i class="fas fa-undo"></i> Resetar</button>
+  </div>
+</div>
+
+<!-- LEMBRETES DE CONTAS -->
+<div class="card">
+  <h3><i class="fas fa-file-invoice-dollar" style="color:var(--primary);"></i> Lembretes de contas</h3>
+  
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <input id="billName" placeholder="Nome da conta" style="flex:2; min-width:100px;" />
+    <select id="billCategory" style="flex:1; min-width:80px;">
+      <option value="Água">Água</option>
+      <option value="Luz">Luz</option>
+      <option value="Telefone">Telefone</option>
+      <option value="Internet">Internet</option>
+      <option value="Aluguel">Aluguel</option>
+      <option value="Cartão">Cartão</option>
+      <option value="Outros">Outros</option>
+    </select>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <input id="billValue" type="number" placeholder="R$ 0,00" step="0.01" style="flex:1; min-width:100px;" />
+    <input id="billDueDate" type="date" style="flex:1; min-width:130px;" />
+  </div>
+  
+  <div class="btn-group">
+    <button onclick="addBill()"><i class="fas fa-plus"></i> Adicionar conta</button>
+  </div>
+  
+  <div class="bills-area-mini" id="billsMiniList"></div>
+</div>
+
+</div>
+
+<!-- MODAL DE EVENTOS -->
+<div class="event-modal" id="eventModal">
+  <div class="event-modal-content">
+    <h3 id="modalDateTitle">Data</h3>
+    <input id="eventInput" placeholder="Digite o compromisso..." />
+    <input id="eventTimeInput" type="time" />
+    <div class="btn-group">
+      <button onclick="addEvent()"><i class="fas fa-plus"></i> Adicionar</button>
+      <button class="secondary" onclick="closeModal()">Fechar</button>
+    </div>
+    <div id="modalEventList" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="saveAll()"><i class="fas fa-save"></i> Salvar</button>
+  <button onclick="loadAll()"><i class="fas fa-undo"></i> Carregar</button>
+  <button onclick="resetAll()" style="color:#b35a4a;"><i class="fas fa-trash"></i> Reset</button>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  console.log('🚀 Astrid Planner Pro iniciado!');
+
+  // ============================================================
+  // 1. EDIÇÃO DO TÍTULO
+  // ============================================================
+  const titleEl = document.getElementById('mainTitle');
+  const editBtn = document.getElementById('editTitleBtn');
+  
+  editBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const currentText = titleEl.textContent.trim();
+    const newTitle = prompt('✏️ Digite o novo título do seu planner:', currentText || 'Astrid Planner');
+    if (newTitle && newTitle.trim() !== '') {
+      titleEl.textContent = newTitle.trim();
+      localStorage.setItem('astrid_title', newTitle.trim());
+    }
+  });
+
+  const savedTitle = localStorage.getItem('astrid_title');
+  if (savedTitle) titleEl.textContent = savedTitle;
+
+  // ============================================================
+  // 2. DATA NO HEADER
+  // ============================================================
+  function updateHeaderDate() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('pt-BR', { 
+      weekday: 'short', 
+      day: '2-digit', 
+      month: 'short' 
+    });
+    document.getElementById('headerDate').textContent = dateStr;
+  }
+  updateHeaderDate();
+
+  // ============================================================
+  // 3. ROTINA PERSONALIZÁVEL
+  // ============================================================
+  let routineData = { morning: [], afternoon: [], night: [] };
+
+  function lo
